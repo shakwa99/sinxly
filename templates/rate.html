@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:440px;margin:20px auto">
+  <h2>Rate Owner — {{ listing['title'] }}</h2>
+  <form method="POST">
+    <label>Stars (1 to 5)</label>
+    <input type="number" name="stars" min="1" max="5" value="5" required>
+    <label>Comment (optional)</label>
+    <textarea name="comment" rows="3"></textarea>
+    <button class="btn" type="submit">Submit Rating</button>
+  </form>
+</div>
+{% endblock %}

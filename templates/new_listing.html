@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:480px;margin:20px auto">
+  <h2>New Listing</h2>
+  <form method="POST">
+    <label>Title</label>
+    <input type="text" name="title" required>
+    <label>Description</label>
+    <textarea name="description" rows="4" required></textarea>
+    <label>Price (optional)</label>
+    <input type="text" name="price">
+    <label>Username you want to trade with (optional)</label>
+    <input type="text" name="target_username">
+    <button class="btn" type="submit">Post Listing</button>
+  </form>
+</div>
+{% endblock %}

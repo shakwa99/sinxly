@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ profile['username'] }}</h2>
+  {% if avg %}
+    <p class="stars">★ {{ avg }} / 5 ({{ count }} ratings)</p>
+  {% else %}
+    <p style="color:var(--muted)">No ratings yet.</p>
+  {% endif %}
+</div>
+<h3 class="section-title">Reviews</h3>
+{% for r in reviews %}
+  <div class="card">
+    <span class="stars">★ {{ r['stars'] }}</span> — by {{ r['rater_name'] }}
+    {% if r['comment'] %}<p>{{ r['comment'] }}</p>{% endif %}
+  </div>
+{% endfor %}
+{% endblock %}

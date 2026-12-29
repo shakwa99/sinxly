@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="section-title">Available Listings</h2>
+{% if not listings %}
+  <div class="card">No listings yet.</div>
+{% endif %}
+{% for item in listings %}
+  {% set l = item.listing %}
+  <div class="card">
+    <div style="display:flex;justify-content:space-between">
+      <h3 style="margin:0 0 6px">{{ l['title'] }}</h3>
+      {% if item.avg %}
+        <span class="stars">★ {{ item.avg }} ({{ item.count }})</span>
+      {% endif %}
+    </div>
+    <p style="color:#c3c9d4">{{ l['description'] }}</p>
+    {% if l['price'] %}<p><b>Price:</b> {{ l['price'] }}</p>{% endif %}
+    {% if l['target_username'] %}<p><b>Wanted trade partner:</b> {{ l['target_username'] }}</p>{% endif %}
+    <p style="color:var(--muted);font-size:13px">by
+      <a href="{{ url_for('user_profile', username=l['owner_name']) }}">{{ l['owner_name'] }}</a>
+    </p>
+    <div style="display:flex;gap:8px">
+      {% if current_user %}
+        <a class="btn small" href="{{ url_for('rate_listing', listing_id=l['id']) }}">Rate Owner</a>
+        {% if current_user['id'] == l['owner_id'] or current_user['is_admin'] %}
+        <form method="POST" action="{{ url_for('delete_listing', listing_id=l['id']) }}">
+          <button class="btn small danger" type="submit">Delete</button>
+        </form>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+{% endfor %}
+{% endblock %}

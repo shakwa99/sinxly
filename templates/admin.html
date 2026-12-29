@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="section-title">Admin Dashboard</h2>
+
+<div class="card">
+  <h3>Users</h3>
+  <table>
+    <tr>
+      <th>Username</th><th>Admin</th><th>Approved</th><th>Can Post</th>
+      <th>Can Trade</th><th>Status</th><th>Actions</th>
+    </tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u['username'] }}</td>
+      <td><span class="badge {{ 'ok' if u['is_admin'] else 'no' }}">{{ 'Yes' if u['is_admin'] else 'No' }}</span></td>
+      <td><span class="badge {{ 'ok' if u['is_approved'] else 'no' }}">{{ 'Yes' if u['is_approved'] else 'No' }}</span></td>
+      <td><span class="badge {{ 'ok' if u['can_post'] else 'no' }}">{{ 'Yes' if u['can_post'] else 'No' }}</span></td>
+      <td><span class="badge {{ 'ok' if u['can_trade'] else 'no' }}">{{ 'Yes' if u['can_trade'] else 'No' }}</span></td>
+      <td><span class="badge {{ 'no' if u['is_banned'] else 'ok' }}">{{ 'Banned' if u['is_banned'] else 'Active' }}</span></td>
+      <td style="display:flex;gap:4px;flex-wrap:wrap">
+        <form method="POST" action="{{ url_for('toggle_admin', user_id=u['id']) }}"><button class="btn small secondary">Admin</button></form>
+        <form method="POST" action="{{ url_for('toggle_approved', user_id=u['id']) }}"><button class="btn small secondary">Approve</button></form>
+        <form method="POST" action="{{ url_for('toggle_can_post', user_id=u['id']) }}"><button class="btn small secondary">Post</button></form>
+        <form method="POST" action="{{ url_for('toggle_can_trade', user_id=u['id']) }}"><button class="btn small secondary">Trade</button></form>
+        <form method="POST" action="{{ url_for('toggle_ban', user_id=u['id']) }}"><button class="btn small danger">Ban</button></form>
+        <form method="POST" action="{{ url_for('delete_user', user_id=u['id']) }}" onsubmit="return confirm('Are you sure?')"><button class="btn small danger">Delete</button></form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <h3>Listings</h3>
+  <table>
+    <tr><th>Title</th><th>Owner</th><th>Action</th></tr>
+    {% for l in listings %}
+    <tr>
+      <td>{{ l['title'] }}</td>
+      <td>{{ l['owner_name'] }}</td>
+      <td><form method="POST" action="{{ url_for('admin_delete_listing', listing_id=l['id']) }}"><button class="btn small danger">Delete</button></form></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

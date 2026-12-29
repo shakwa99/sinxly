@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: sinxly
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SINXLY_SECRET
+        generateValue: true
